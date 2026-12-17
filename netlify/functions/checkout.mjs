@@ -1,20 +1,25 @@
 // Face Off Masks — creates a Stripe Checkout page with the faces the customer picked.
 // Needs one environment variable in Netlify: STRIPE_SECRET_KEY (sk_test_... or sk_live_...).
 
+// Keep in sync with FACES in index.html. `code` is the photo's name in urun_foto,
+// so each Stripe payment tells you exactly which mask to pack.
 const FACES = {
-  granny:   { name: "Smokin' Sam",    code: "001",     img: "img/sam.jpg" },
-  tony:     { name: "Toothless Tony", code: "002",     img: "img/tony.jpg" },
-  gus:      { name: "Grumpy Gus",     code: "003",     img: "img/gus.jpg" },
-  bigmouth: { name: "Big Mouth",      code: "005",     img: "img/bigmouth.jpg" },
-  snaggle:  { name: "Snaggle Smile",  code: "006",     img: "img/snaggle.jpg" },
-  pearly:   { name: "Pearly Grin",    code: "007",     img: "img/pearly.jpg" },
-  glamma:   { name: "Glamma",         code: "008",     img: "img/glamma.jpg" },
-  ruby:     { name: "Rowdy Ruby",     code: "009",     img: "img/ruby.jpg" },
-  willie:   { name: "Wild Willie",    code: "011",     img: "img/willie.jpg" },
-  bucky:    { name: "Buck Tooth Bob", code: "014",     img: "img/bucky.jpg" },
-  stache:   { name: "Grandpa Stache", code: "?",       img: "img/stache.jpg" },
-  cigar:    { name: "Cigar Carl",     code: "Style-9", img: "img/cigar.jpg" },
-  tongue:   { name: "Tongue Out",     code: "Style-2", img: "img/tongue.jpg" },
+  // The Characters
+  gus:      { name: "Grumpy Gus",       code: "gri_sigara",     img: "img/gus.jpg" },
+  tony:     { name: "Toothless Tony",   code: "dissiz_sakalli", img: "img/tony.jpg" },
+  bigmouth: { name: "Big Mouth",        code: "buyuk_agiz",     img: "img/bigmouth.jpg" },
+  pearly:   { name: "Pearly Grin",      code: "buyuk_gulus",    img: "img/pearly.jpg" },
+  sam:      { name: "Smokin' Sam",      code: "cizgi_sigara",   img: "img/sam.jpg" },
+  tongue:   { name: "Tongue Tina",      code: "dil_kadin",      img: "img/tongue.jpg" },
+  granny:   { name: "Smooch Granny",    code: "babaanne",       img: "img/granny.jpg" },
+  jack:     { name: "Lumberjack Jack",  code: "ekose_sakalli",  img: "img/jack.jpg" },
+  stache:   { name: "Grandpa Stache",   code: "beyaz_biyik",    img: "img/stache.jpg" },
+  willie:   { name: "Wild Willie",      code: "beyaz_favori",   img: "img/willie.jpg" },
+  // Emoji Squad
+  lol:      { name: "LOL Emoji",        code: "sari_gulen",     img: "img/emoji-lol.jpg" },
+  cheesy:   { name: "Cheesy Emoji",     code: "sari_disler",    img: "img/emoji-cheesy.jpg" },
+  goofy:    { name: "Goofy Emoji",      code: "sari_dil",       img: "img/emoji-tongue.jpg" },
+  smirk:    { name: "Smirk Emoji",      code: "sari_smirk",     img: "img/emoji-smirk.jpg" },
 };
 
 const PACKS = {
@@ -22,7 +27,7 @@ const PACKS = {
   2: { label: "Duo Pack (2 masks)", amount: 2999, ship: { amount: 0, name: "Free Shipping" } },
   5: { label: "5-Pack (5 masks)", amount: 6499, ship: { amount: 0, name: "Free Shipping" } },
 };
-const STOCK = { ruby: 4 }; // faces with limited stock
+const STOCK = {}; // faces with limited stock, e.g. { jack: 4 }
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
