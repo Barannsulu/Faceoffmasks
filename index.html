@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Funny full-head ski masks. 13 faces nobody on the lift will forget. 2 for $29.99 with free shipping.">
+<meta name="description" content="Funny full-head ski masks. 14 faces nobody on the lift will forget, including the new Emoji Squad. 2 for $29.99 with free shipping.">
 <meta property="og:title" content="Face Off Masks">
 <meta property="og:description" content="Change your face. Own the slopes. 2 for $29.99, free shipping.">
 <meta property="og:image" content="https://faceoffmasks.com/img/share.jpg">
@@ -18,6 +18,7 @@
 :root{
   --snow:#eef4f8; --paper:#ffffff; --ink:#14233a; --muted:#56657a;
   --red:#d7263d; --yellow:#ffc93c; --ice:#b9d8ea; --line:#d4e0ea;
+  --sun:#ffd60a; --sun-soft:#fff6c7; --thumb:#f1f5f9;
   --display:"Bowlby One","Arial Black",Impact,sans-serif;
   --body:"Figtree",system-ui,-apple-system,Segoe UI,sans-serif;
   --mono:"DM Mono",ui-monospace,Menlo,monospace;
@@ -57,10 +58,12 @@ nav{display:flex;align-items:center;justify-content:space-between;padding-block:
 .stage{position:relative;padding:0 0 40px 0}
 .stage .phone{width:min(62%,300px);margin-left:auto;margin-right:6%;aspect-ratio:9/16;max-width:100%;border-radius:28px;overflow:hidden;border:6px solid var(--ink);background:var(--ink);transform:rotate(3deg);box-shadow:0 18px 40px -18px rgba(20,35,58,.55)}
 .stage .phone video{width:100%;height:100%;object-fit:cover;display:block}
-.stage .cut{position:absolute;left:0;bottom:0;width:42%;height:auto;background:#fff;border-radius:20px;border:4px solid var(--paper);transform:rotate(-5deg);box-shadow:0 12px 30px -12px rgba(20,35,58,.5)}
+.stage .cut{position:absolute;left:0;bottom:0;width:42%;mix-blend-mode:normal;height:auto;background:#fff;border-radius:20px;border:4px solid var(--paper);transform:rotate(-5deg);box-shadow:0 12px 30px -12px rgba(20,35,58,.5)}
 .sticker{position:absolute;top:-14px;left:4%;background:var(--yellow);color:#14233a;font:400 15px/1.05 var(--display);padding:14px 12px;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 4px 0 rgba(0,0,0,.15);z-index:2}
+.stage .cut-sun{left:auto;right:0;bottom:auto;top:38%;width:30%;transform:rotate(7deg);background:var(--sun-soft)}
 @media (prefers-reduced-motion:no-preference){
   .stage .cut{animation:bob 4s ease-in-out infinite}
+  .stage .cut-sun{animation-delay:-2s}
   @keyframes bob{50%{translate:0 -8px}}
 }
 
@@ -79,21 +82,59 @@ section{padding-block:64px}
 .order{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
 .pick{display:grid;gap:22px}
 .group h3{font:800 15px var(--body);margin-bottom:10px}
-.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.opt .low{justify-self:start;font-style:normal;background:var(--yellow);color:#14233a;font:800 11px var(--body);letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 7px}
-.opt .low.tag-pick{background:var(--red);color:#fff}
-.opt .low.tag-new{background:var(--ice);color:var(--ink)}
-@media (max-width:1000px){.faces{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.opt{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:grid;gap:6px;align-content:start}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.faces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:700 14px var(--body);color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip em{font:500 12px var(--mono);font-style:normal;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--snow)}
+.chip[aria-pressed="true"] em{color:inherit;opacity:.7}
+.chip-sun[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#14233a}
+.chip:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.opt{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 10px 12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:grid;gap:4px;align-content:start;transition:transform .15s,border-color .15s,box-shadow .15s}
+.faces .opt:hover{transform:translateY(-3px);box-shadow:0 12px 24px -16px rgba(20,35,58,.45)}
 .opt[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 22%,transparent)}
-.opt .thumb{background:#fff;border-radius:12px;overflow:hidden;aspect-ratio:1;max-width:100%}
-.opt .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.opt .count{position:absolute;top:18px;right:18px;background:var(--red);color:#fff;font:800 13px var(--body);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 7px}
-.opt strong{font-size:16px}
-.opt span{font-size:13px;color:var(--muted)}
-.opt .thumb{position:relative;cursor:zoom-in}
-.opt .zoom{position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;background:rgba(20,35,58,.78);color:#fff;display:grid;place-items:center}
+.opt .thumb{position:relative;background:var(--thumb);border-radius:12px;overflow:hidden;aspect-ratio:1;max-width:100%;margin-bottom:6px;cursor:zoom-in}
+.opt .thumb img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;transition:transform .25s}
+.faces .opt:hover .thumb img{transform:scale(1.05)}
+.opt.sun{border-color:color-mix(in srgb,var(--sun) 55%,var(--line))}
+.opt.sun .thumb{background:radial-gradient(circle at 50% 45%,#fff 0 30%,var(--sun-soft) 70%)}
+.opt.sun[aria-pressed="true"]{border-color:var(--red)}
+.opt[aria-pressed="true"] .low{display:none}
+.opt .low{position:absolute;top:16px;left:16px;font-style:normal;background:var(--yellow);color:#14233a;font:800 10px var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 7px;z-index:1}
+.opt .low.tag-pick{background:var(--red);color:#fff}
+.opt .low.tag-new{background:var(--ink);color:var(--snow)}
+.opt.sun .low.tag-new{background:var(--sun);color:#14233a}
+.opt .count{position:absolute;top:16px;right:16px;background:var(--red);color:#fff;font:800 13px var(--body);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;padding:0 8px;z-index:1}
+.opt strong{font:400 17px/1.1 var(--display);letter-spacing:.01em}
+.opt span{font-size:13px;line-height:1.35;color:var(--muted)}
+.opt .zoom{position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;background:rgba(20,35,58,.78);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .15s}
+.faces .opt:hover .zoom{opacity:1}
 .opt[role="button"]:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media (max-width:620px){.opt strong{font-size:15px}.opt span{font-size:12px}}
+
+/* emoji squad band */
+.squad{background:var(--sun);color:#14233a;padding-block:56px;overflow:hidden;position:relative}
+.squad::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.35) 2px,transparent 2.5px) 0 0/26px 26px;pointer-events:none}
+.squad-in{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:center}
+.squad .eyebrow{color:#14233a;opacity:.7}
+.squad h2{font-size:clamp(36px,5.4vw,60px);margin-top:12px}
+.squad h2 span{display:block;color:#14233a;-webkit-text-stroke:0}
+.squad p{font-size:18px;max-width:32ch;margin:14px 0 24px}
+.btn-ink{background:#14233a;box-shadow:0 5px 0 #000}
+.btn-ink:active{box-shadow:0 2px 0 #000}
+.squad-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.squad-row li:nth-child(odd){transform:rotate(-4deg) translateY(10px)}
+.squad-row li:nth-child(even){transform:rotate(4deg) translateY(-10px)}
+.squad-row button{all:unset;box-sizing:border-box;display:grid;gap:8px;width:100%;cursor:pointer;background:#fff;border-radius:22px;padding:8px 8px 12px;box-shadow:0 6px 0 rgba(20,35,58,.18);text-align:center;transition:transform .15s}
+.squad-row button:hover{transform:translateY(-6px) rotate(-1deg)}
+.squad-row button:focus-visible{outline:3px solid #14233a;outline-offset:3px}
+.squad-row img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:16px;background:radial-gradient(circle at 50% 45%,#fff 0 35%,var(--sun-soft) 75%);mix-blend-mode:multiply}
+.squad-row b{font:400 15px/1 var(--display)}
+.squad-row small{font:700 12px var(--body);color:var(--red)}
+@media (max-width:880px){.squad-in{grid-template-columns:1fr}.squad-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+
 dialog.big{border:0;padding:0;border-radius:22px;background:var(--paper);color:var(--ink);width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
 dialog.big::backdrop{background:rgba(8,14,24,.72)}
 dialog.big img{display:block;width:100%;height:auto;background:#fff}
@@ -102,8 +143,8 @@ dialog.big h3{font:400 28px/1.05 var(--display)}
 dialog.big p{margin:0;color:var(--muted)}
 dialog.big .btn{justify-content:center;margin-top:10px}
 dialog.big .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,35,58,.78);color:#fff;font:700 20px/1 var(--body);cursor:pointer}
-@media (hover: none), (pointer: coarse){.opt .zoom{display:none}.opt .thumb{cursor:pointer}}
-.opt .minus{position:absolute;top:18px;left:18px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:var(--snow);font:800 18px/1 var(--body);display:grid;place-items:center;cursor:pointer;z-index:1}
+@media (hover: none), (pointer: coarse){.opt .zoom{display:none}.opt .thumb{cursor:pointer}.faces .opt:hover{transform:none}.faces .opt:hover .thumb img{transform:none}}
+.opt .minus{position:absolute;top:16px;left:16px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:var(--snow);font:800 18px/1 var(--body);display:grid;place-items:center;cursor:pointer;z-index:1}
 .opt .minus:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .mbar{display:none}
 @media (max-width:880px){
@@ -118,6 +159,7 @@ dialog.big .x{position:absolute;top:10px;right:10px;width:38px;height:38px;borde
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .packs .opt{padding-top:18px}
 .packs .opt{grid-template-columns:1fr auto;align-items:center}
+.packs .opt strong{font:800 16px var(--body)}
 .packs .price{font:400 26px var(--display)}
 .save{position:absolute;top:-10px;right:12px;white-space:nowrap;background:var(--yellow);color:#14233a;font:800 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
@@ -193,7 +235,7 @@ footer small{opacity:.7;font-size:13px}
 
   <header class="hero">
     <div>
-      <div class="eyebrow">Full-head ski masks · 13 faces · Winter 26/27</div>
+      <div class="eyebrow">Full-head ski masks · 14 faces · Winter 26/27</div>
       <h1 style="margin-top:14px">Put your <span class="r">game face</span> on.</h1>
       <p>Stretchy, full-coverage ski masks printed with faces nobody on the lift will forget.</p>
       <a class="btn" href="#order">Pick your face →</a>
@@ -203,9 +245,22 @@ footer small{opacity:.7;font-size:13px}
       <div class="sticker" aria-hidden="true">2 for<br>$29.99</div>
       <div class="phone"><video src="img/clip.mp4" poster="img/clip-poster.jpg" autoplay muted loop playsinline aria-label="People on the slopes putting on Face Off masks"></video></div>
       <img class="cut" src="img/stache.jpg" alt="Grandpa Stache mask" width="800" height="800">
+      <img class="cut cut-sun" src="img/emoji-lol.jpg" alt="LOL Emoji mask" width="800" height="800">
     </div>
   </header>
 </div>
+
+<section class="squad" aria-labelledby="squadH">
+  <div class="wrap squad-in">
+    <div class="squad-copy">
+      <div class="eyebrow">New drop · 4 faces</div>
+      <h2 id="squadH">Meet the <span>Emoji Squad</span></h2>
+      <p>Bright-yellow masks you can spot from the top of the lift. Mix them into any pack.</p>
+      <a class="btn btn-ink" href="#order" data-filter-go="emoji">Shop the Squad →</a>
+    </div>
+    <ul class="squad-row" id="squadRow"></ul>
+  </div>
+</section>
 
 <div class="knit" aria-hidden="true"></div>
 
@@ -235,73 +290,12 @@ footer small{opacity:.7;font-size:13px}
         </div>
         <div class="group">
           <h3 id="faceLabel">2. Pick 2 faces</h3>
-          <div class="faces" role="group" aria-labelledby="faceLabel">
-            <div class="opt" role="button" tabindex="0" id="face-granny" data-pick="granny" aria-pressed="false">
-              <div class="thumb"><img src="img/sam.jpg" alt="Smokin' Sam mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i><i class="low tag-pick">Popular</i>
-              <strong>Smokin' Sam</strong><span>Gray curls, gap teeth, cigarette</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-tony" data-pick="tony" aria-pressed="false">
-              <div class="thumb"><img src="img/tony.jpg" alt="Toothless Tony mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i>
-              <strong>Toothless Tony</strong><span>Scruffy beard, missing teeth</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-gus" data-pick="gus" aria-pressed="false">
-              <div class="thumb"><img src="img/gus.jpg" alt="Grumpy Gus mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i><i class="low tag-pick">Popular</i>
-              <strong>Grumpy Gus</strong><span>White mustache and a cigarette</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-bigmouth" data-pick="bigmouth" aria-pressed="false">
-              <div class="thumb"><img src="img/bigmouth.jpg" alt="Big Mouth mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i><i class="low tag-pick">Popular</i>
-              <strong>Big Mouth</strong><span>Bandana hood, huge open laugh</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-snaggle" data-pick="snaggle" aria-pressed="false">
-              <div class="thumb"><img src="img/snaggle.jpg" alt="Snaggle Smile mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i>
-              <strong>Snaggle Smile</strong><span>Bandana hood, gap-tooth grin</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-pearly" data-pick="pearly" aria-pressed="false">
-              <div class="thumb"><img src="img/pearly.jpg" alt="Pearly Grin mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i><i class="low tag-new">New</i>
-              <strong>Pearly Grin</strong><span>Bandana hood, giant toothy smile</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-glamma" data-pick="glamma" aria-pressed="false">
-              <div class="thumb"><img src="img/glamma.jpg" alt="Glamma mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i>
-              <strong>Glamma</strong><span>Red lipstick, pearls, one tooth missing</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-willie" data-pick="willie" aria-pressed="false">
-              <div class="thumb"><img src="img/willie.jpg" alt="Wild Willie mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i><i class="low tag-new">New</i>
-              <strong>Wild Willie</strong><span>White beard, tongue out</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-bucky" data-pick="bucky" aria-pressed="false">
-              <div class="thumb"><img src="img/bucky.jpg" alt="Buck Tooth Bob mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i><i class="low tag-new">New</i>
-              <strong>Buck Tooth Bob</strong><span>Bald, buck teeth, little mustache</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-ruby" data-pick="ruby" aria-pressed="false">
-              <div class="thumb"><img src="img/ruby.jpg" alt="Rowdy Ruby mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i><i class="low">Only 4 left</i>
-              <strong>Rowdy Ruby</strong><span>Red curls, mid-laugh</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-stache" data-pick="stache" aria-pressed="false">
-              <div class="thumb"><img src="img/stache.jpg" alt="Grandpa Stache mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i>
-              <strong>Grandpa Stache</strong><span>Grumpy face, giant white mustache</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-cigar" data-pick="cigar" aria-pressed="false">
-              <div class="thumb"><img src="img/cigar.jpg" alt="Cigar Carl mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i>
-              <strong>Cigar Carl</strong><span>Happy grandpa with a fat cigar</span>
-            </div>
-            <div class="opt" role="button" tabindex="0" id="face-tongue" data-pick="tongue" aria-pressed="false">
-              <div class="thumb"><img src="img/tongue.jpg" alt="Tongue Out mask" loading="lazy"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span></div>
-              <button type="button" class="minus" hidden aria-label="Remove one">−</button><i class="count" hidden></i>
-              <strong>Tongue Out</strong><span>Bandana hood, tongue all the way out</span>
-            </div>
+          <div class="filters" role="group" aria-label="Show collection">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All <em>14</em></button>
+            <button type="button" class="chip" data-filter="char" aria-pressed="false">The Characters <em>10</em></button>
+            <button type="button" class="chip chip-sun" data-filter="emoji" aria-pressed="false">😜 Emoji Squad <em>4</em></button>
           </div>
+          <div class="faces" id="faces" role="group" aria-labelledby="faceLabel"></div>
           <p class="hint" id="hint">Mix any faces, or tap one twice to get two of the same.</p>
         </div>
       </div>
@@ -389,10 +383,38 @@ footer small{opacity:.7;font-size:13px}
 <script>
 /* Checkout runs through /.netlify/functions/checkout (prices live on the server). */
 
+/* ===== Faces (keep in sync with FACES in netlify/functions/checkout.mjs) ===== */
+const FACES = [
+  {id:"gus",      name:"Grumpy Gus",      short:"Gus",     desc:"Gray beard, paisley hood, cigarette",  img:"gus.jpg",          group:"char",  tag:"pick"},
+  {id:"bigmouth", name:"Big Mouth",       short:"Big Mouth", desc:"Paisley hood, huge open laugh",    img:"bigmouth.jpg",     group:"char",  tag:"pick"},
+  {id:"tony",     name:"Toothless Tony",  short:"Tony",    desc:"Scruffy beard, missing teeth",         img:"tony.jpg",         group:"char"},
+  {id:"granny",   name:"Smooch Granny",   short:"Granny",  desc:"Red bandana, puckered-up kiss",        img:"granny.jpg",       group:"char",  tag:"new"},
+  {id:"jack",     name:"Lumberjack Jack", short:"Jack",    desc:"Red plaid hood, full ginger beard",    img:"jack.jpg",         group:"char",  tag:"new"},
+  {id:"sam",      name:"Smokin' Sam",     short:"Sam",     desc:"Paisley hood, stubble, side cigarette",img:"sam.jpg",          group:"char",  tag:"pick"},
+  {id:"pearly",   name:"Pearly Grin",     short:"Pearly",  desc:"Paisley hood, giant toothy grin",      img:"pearly.jpg",       group:"char"},
+  {id:"tongue",   name:"Tongue Tina",     short:"Tina",    desc:"Paisley hood, tongue all the way out", img:"tongue.jpg",       group:"char"},
+  {id:"stache",   name:"Grandpa Stache",  short:"Stache",  desc:"Bald, giant white mustache",           img:"stache.jpg",       group:"char"},
+  {id:"willie",   name:"Wild Willie",     short:"Willie",  desc:"White sideburns, tongue out",          img:"willie.jpg",       group:"char"},
+  {id:"lol",      name:"LOL Emoji",       short:"LOL",     desc:"Laughing so hard it hurts",            img:"emoji-lol.jpg",    group:"emoji", tag:"new"},
+  {id:"cheesy",   name:"Cheesy Emoji",    short:"Cheesy",  desc:"Big toothy cheese grin",               img:"emoji-cheesy.jpg", group:"emoji", tag:"new"},
+  {id:"goofy",    name:"Goofy Emoji",     short:"Goofy",   desc:"Squinty eyes, tongue out",             img:"emoji-tongue.jpg", group:"emoji", tag:"new"},
+  {id:"smirk",    name:"Smirk Emoji",     short:"Smirk",   desc:"Sly little smirk",                     img:"emoji-smirk.jpg",  group:"emoji", tag:"new"},
+];
+const TAGS = {pick:'<i class="low tag-pick">Popular</i>', new:'<i class="low tag-new">New</i>'};
+const ZOOM = '<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span>';
+document.getElementById("faces").innerHTML = FACES.map(f=>`
+  <div class="opt${f.group==="emoji"?" sun":""}" role="button" tabindex="0" id="face-${f.id}" data-pick="${f.id}" data-group="${f.group}" aria-pressed="false">
+    <div class="thumb"><img src="img/${f.img}" alt="${f.name} mask" loading="lazy" width="800" height="800">${ZOOM}</div>
+    <button type="button" class="minus" hidden aria-label="Remove one ${f.name}">−</button><i class="count" hidden></i>${TAGS[f.tag]||""}
+    <strong>${f.name}</strong><span>${f.desc}</span>
+  </div>`).join("");
+document.getElementById("squadRow").innerHTML = FACES.filter(f=>f.group==="emoji").map(f=>`
+  <li><button type="button" data-squad="${f.id}"><img src="img/${f.img}" alt="${f.name} mask" loading="lazy" width="800" height="800"><b>${f.short}</b><small>+ Add to pack</small></button></li>`).join("");
+
 /* ===== Order state ===== */
-const NAMES = {granny:"Sam", tony:"Tony", gus:"Gus", bigmouth:"Big Mouth", snaggle:"Snaggle", pearly:"Pearly", glamma:"Glamma", willie:"Willie", bucky:"Bob", ruby:"Ruby", stache:"Stache", cigar:"Carl", tongue:"Tongue Out"};
+const NAMES = Object.fromEntries(FACES.map(f=>[f.id,f.short]));
 const PACKS = {1:{price:1999, ship:499}, 2:{price:2999, ship:0}, 5:{price:6499, ship:0}};
-const STOCK = {ruby:4};
+const STOCK = {};
 let pack = 2, picks = ["gus","tony"];   // picks keeps the order faces were added
 const $ = id => document.getElementById(id);
 const money = c => "$" + (c/100).toFixed(2);
@@ -473,6 +495,18 @@ big.addEventListener("click",e=>{ if(e.target===big) big.close(); });
 $("bigPick").addEventListener("click",()=>{ big.close(); document.querySelector('[data-pick="'+bigFace+'"]').click(); });
 document.querySelectorAll(".faces [data-pick]").forEach(c=>c.addEventListener("keydown",e=>{
   if(e.key==="Enter"||e.key===" "){ e.preventDefault(); c.click(); }
+}));
+/* ===== Collection filter ===== */
+function setFilter(g){
+  document.querySelectorAll("[data-filter]").forEach(c=>c.setAttribute("aria-pressed", String(c.dataset.filter===g)));
+  document.querySelectorAll(".faces [data-pick]").forEach(c=>c.hidden = g!=="all" && c.dataset.group!==g);
+}
+document.querySelectorAll("[data-filter]").forEach(c=>c.addEventListener("click",()=>setFilter(c.dataset.filter)));
+document.querySelectorAll("[data-filter-go]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.filterGo)));
+document.querySelectorAll("[data-squad]").forEach(b=>b.addEventListener("click",()=>{
+  setFilter("emoji");
+  document.querySelector('[data-pick="'+b.dataset.squad+'"]').click();
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
 }));
 /* Phone checkout bar: shows once the face picker is on screen */
 const mbar=$("mbar");
